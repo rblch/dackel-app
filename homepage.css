@@ -17,8 +17,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid #8c4225; outline-offs
 .intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: last baseline; justify-content: space-between; gap: 0 24px; padding-top: 62px; margin-bottom: 37px; }
 .intro > div:first-child { width: max-content; max-width: 100%; }
 h1 { margin: 0; font-size: clamp(44px, 6.3vw, 76px); line-height: 1.06; letter-spacing: -3.9px; font-weight: 600; }
-h1 > span { display: block; color: #777969; }
-.headline-period { margin-left: .05em; }
+h1 .headline-line { display: block; color: #777969; white-space: nowrap; }
+/* The persona slot after "Made for": words roll through it (hero.js) and its top and bottom edges
+   fade instead of cutting hard; the padding keeps the resting word clear of the fade. */
+.who { --fade: .28em; display: inline-grid; padding: var(--fade) 0; margin: calc(-1 * var(--fade)) 0;
+       -webkit-mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+       mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.who > span { grid-area: 1 / 1; white-space: nowrap; }
+/* The full stop hides behind the "u" until it rolls out: its wrapper clips everything left of where it rests. */
+.dot-wrap { display: inline-block; clip-path: inset(-1em -1em -1em 0); }
+.dot { display: inline-block; transform: translateX(-110%); }
+.dot.on { transform: none; }
+/* While the headline plays, the resting "you." and the pills wait; their places are kept, so nothing shifts. */
+.hero-anim .who-rest { visibility: hidden; }
+.hero-anim .uses-nav li:not(.in) { opacity: 0; }
 .intro-caption { min-width: 0; grid-column: 1 / -1; grid-row: 2; max-width: 470px; margin: 25px 0 0; font-size: 18px; line-height: 1.65; color: #5c5e52; }
 .get-app { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-top: 32px; }
 .download { display: flex; flex-direction: column; align-items: center; gap: 9px; }
@@ -42,8 +54,7 @@ picture { display: contents; }
 .promises p { margin: 0; font-size: 15px; line-height: 1.7; color: #5c5e52; }
 /* Use-case chapters: one large visual, then at most two supporting points. */
 /* "Dackel for …" is a centred row of pills under the headline, each a link to its chapter. */
-.uses-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; margin: 48px 0 0; }
-.uses-nav p { margin: 0; font-size: 17px; color: #77796d; }
+.uses-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; margin: 40px 0 0; }
 .uses-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .uses-nav a { display: inline-block; padding: 8px 16px; border: 1px solid #deddd2; border-radius: 999px; background: transparent; color: #30312c; font-size: 15px; font-weight: 500; text-decoration: none; transition: border-color .15s ease, color .15s ease; }
 .uses-nav a:hover, .uses-nav a:focus-visible { border-color: #8c4225; color: #8c4225; }
