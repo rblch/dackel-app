@@ -68,7 +68,28 @@
     });
   }
 
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // Only time on screen counts: a page opened in a background tab holds the animation until it is
+  // first shown, and one hidden part-way through carries on from the same word when it comes back.
+  // (Browsers slow timers in hidden tabs but still fire them, so a plain setTimeout would run the
+  // words through unseen and leave the visitor arriving at the end.)
+  function wait(ms) {
+    return new Promise(resolve => {
+      let timer = null, started;
+      const run = () => { started = performance.now(); timer = setTimeout(done, ms); };
+      const done = () => { document.removeEventListener('visibilitychange', onChange); resolve(); };
+      const onChange = () => {
+        if (document.hidden && timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+          ms = Math.max(0, ms - (performance.now() - started));
+        } else if (!document.hidden && timer === null) {
+          run();
+        }
+      };
+      document.addEventListener('visibilitychange', onChange);
+      if (!document.hidden) run();
+    });
+  }
 
   async function play() {
     for (const w of words) {
@@ -82,5 +103,5 @@
     root.classList.remove('hero-anim');
   }
 
-  setTimeout(play, 300);
+  wait(300).then(play);
 })();
