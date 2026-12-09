@@ -3,6 +3,22 @@
     <channel>
         <title>Dackel</title>
         <item>
+            <title>1.6</title>
+            <pubDate>Wed, 09 Dec 2026 15:34:10 +0100</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/rblch/dackel-releases/releases/download/v1.6-15/Dackel.dmg" length="19905542" type="application/octet-stream" sparkle:edSignature="XxV5Vo/AaezRASpxvtN646AuwpRmHuvPGlUZDB7l2mAENidFYDn42qyBPJNvHLVHLLCMFRUVXu6KDkI8xADoCA=="/>
+        </item>
+        <item>
+            <title>1.5</title>
+            <pubDate>Wed, 09 Dec 2026 15:29:14 +0100</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/rblch/dackel-releases/releases/download/v1.5-14/Dackel.dmg" length="18630544" type="application/octet-stream" sparkle:edSignature="gdyuqjDs/S9EY6IF1SIfSkqjr5aFvK08f3Er3HiEPDvvbOfBIA45FZDSSBRMyaAQpnY04YzmuV9KswambecNDg=="/>
+        </item>
+        <item>
             <title>1.4.1</title>
             <pubDate>Sun, 15 Nov 2026 20:34:19 +0100</pubDate>
             <sparkle:version>13</sparkle:version>
